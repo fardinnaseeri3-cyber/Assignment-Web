@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title><%= title || "Task Manager" %></title>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+  <nav class="bg-slate-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+      <a href="/" class="text-2xl font-bold text-indigo-400">
+        TaskManager
+      </a>
+
+      <div class="space-x-5">
+
+        <% if(currentUser) { %>
+
+          <a href="/tasks" class="hover:text-indigo-400 transition">
+            Tasks
+          </a>
+
+          <a href="/logout"
+             class="bg-red-500 px-4 py-2 rounded-lg hover:bg-red-600 transition">
+            Logout
+          </a>
+
+        <% } else { %>
+
+          <a href="/login" class="hover:text-indigo-400 transition">
+            Login
+          </a>
+
+          <a href="/register"
+             class="bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            Register
+          </a>
+
+        <% } %>
+
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
